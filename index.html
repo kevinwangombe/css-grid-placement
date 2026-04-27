@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Admin Dashboard</title>
+  </head>
+  <body>
+    <!-- Main grid container uses named areas for macro layout -->
+    <div class="dashboard" role="region" aria-label="Admin Dashboard Layout">
+      <header class="dashboard__header">
+        <div class="header__brand" aria-label="Application Logo">
+          NexusAdmin
+        </div>
+        <nav class="header__actions" aria-label="User actions">
+          <button class="btn" aria-label="Notifications">
+            🔔 <span class="sr-only">Notifications</span>
+          </button>
+          <button class="btn" aria-label="User menu">👤 Profile</button>
+        </nav>
+      </header>
+
+      <nav class="dashboard__sidebar" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li>
+            <a href="#" class="nav-link" aria-current="page">Dashboard</a>
+          </li>
+          <li><a href="#" class="nav-link">Analytics</a></li>
+          <li><a href="#" class="nav-link">Users</a></li>
+          <li><a href="#" class="nav-link">Settings</a></li>
+        </ul>
+      </nav>
+
+      <main class="dashboard__content">
+        <!-- Container query context for responsive components -->
+        <section class="content__wrapper content__wrapper--stats">
+          <h2>Key Metrics</h2>
+
+          <!-- Auto-fill grid adapts to container width; cards use subgrid for internal alignment -->
+          <div class="stats-grid" role="list">
+            <article class="card" role="listitem">
+              <div class="card__icon" aria-hidden="true">📈</div>
+              <h3 class="card__title">Total Revenue</h3>
+              <p class="card__value">$48,250</p>
+              <footer class="card__footer">
+                <span class="trend positive">+12% vs last month</span>
+              </footer>
+            </article>
+
+            <article class="card" role="listitem">
+              <div class="card__icon" aria-hidden="true">👥</div>
+              <h3 class="card__title">Active Users</h3>
+              <p class="card__value">3,842</p>
+              <footer class="card__footer">
+                <span class="trend neutral">+2% vs last month</span>
+              </footer>
+            </article>
+
+            <article class="card" role="listitem">
+              <div class="card__icon" aria-hidden="true">📦</div>
+              <h3 class="card__title">Pending Orders</h3>
+              <p class="card__value">142</p>
+              <footer class="card__footer">
+                <span class="trend negative">-5% vs last month</span>
+              </footer>
+            </article>
+
+            <article class="card" role="listitem">
+              <div class="card__icon" aria-hidden="true">⚙️</div>
+              <h3 class="card__title">System Uptime</h3>
+              <p class="card__value">99.98%</p>
+              <footer class="card__footer">
+                <span class="trend positive">+0.01% vs last month</span>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Empty state example -->
+          <section class="empty-state" aria-label="No recent activity">
+            <div class="empty-state__content">
+              <span aria-hidden="true">📭</span>
+              <h3>No Recent Activity</h3>
+              <p>
+                Events will appear here once your integrations start reporting
+                data.
+              </p>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="dashboard__footer">
+        <p>
+          © 2026 NexusAdmin. <a href="#">Privacy</a> · <a href="#">Terms</a>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

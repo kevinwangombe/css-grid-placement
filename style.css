@@ -1,0 +1,354 @@
+/* =========================================
+   1. THEME & VARIABLES (Light/Dark Mode)
+   ========================================= */
+:root {
+  color-scheme: light dark;
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --border: #e2e8f0;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --gap-lg: 1.5rem;
+  --gap-md: 1rem;
+  --radius: 0.75rem;
+  --focus-ring: 0 0 0 3px rgba(59, 130, 246, 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --border: #475569;
+  }
+}
+
+/* =========================================
+   2. RESET & BASE
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessibility: Skip link & focus states */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 0.25rem;
+}
+
+/* =========================================
+   3. MACRO GRID LAYOUT (Named Areas)
+   ========================================= */
+.dashboard {
+  display: grid;
+  min-height: 100dvh; /* Dynamic viewport height fixes mobile browser chrome issues */
+  gap: var(--gap-lg);
+  padding: var(--gap-lg);
+
+  /* Mobile-first: single column stack */
+  grid-template-areas:
+    'header'
+    'sidebar'
+    'main'
+    'footer';
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 1fr auto;
+}
+
+/* Area assignments (uses native CSS nesting for brevity) */
+& {
+  .dashboard__header {
+    grid-area: header;
+  }
+  .dashboard__sidebar {
+    grid-area: sidebar;
+  }
+  .dashboard__content {
+    grid-area: main;
+  }
+  .dashboard__footer {
+    grid-area: footer;
+  }
+}
+
+/* Tablet/Desktop: 2-column layout */
+@media (min-width: 900px) {
+  .dashboard {
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'header header'
+      'sidebar main'
+      'footer footer';
+    gap: var(--gap-lg);
+  }
+}
+
+/* =========================================
+   4. COMPONENT STYLES
+   ========================================= */
+
+/* Header */
+.dashboard__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.header__brand {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--text-primary);
+  font-weight: 500;
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease;
+}
+
+.btn:hover {
+  background: var(--bg-tertiary);
+  transform: translateY(-1px);
+}
+
+/* Sidebar */
+.dashboard__sidebar {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.nav-link {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0.5rem;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.nav-link:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+.nav-link[aria-current='page'] {
+  color: var(--accent);
+  background: rgba(59, 130, 246, 0.1);
+  font-weight: 500;
+}
+
+/* Content & Container Queries */
+.content__wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  container-type: inline-size;
+  container-name: stats;
+}
+
+/* Container query: 4 columns when space allows */
+@container stats (min-width: 700px) {
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .card__value {
+    font-size: 2rem;
+  }
+}
+
+.content__wrapper h2 {
+  margin-block: 0 0.5rem;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+/* Stats Grid with auto-fill & subgrid */
+.stats-grid {
+  display: grid;
+  gap: 1rem;
+  /* minmax + min() prevents overflow on narrow containers */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+}
+
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: grid;
+  grid-template-rows: subgrid; /* Aligns internal rows across cards of varying content */
+  grid-row: span 3;
+  gap: 0.5rem;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.card__icon {
+  font-size: 1.5rem;
+}
+.card__title {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.card__value {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.card__footer {
+  font-size: 0.8rem;
+  margin-block-start: 0.5rem;
+}
+
+.trend.positive {
+  color: var(--success);
+}
+.trend.negative {
+  color: var(--error);
+}
+.trend.neutral {
+  color: var(--text-secondary);
+}
+
+/* Empty State */
+.empty-state {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 180px;
+}
+.empty-state__content {
+  text-align: center;
+}
+.empty-state span {
+  display: block;
+  font-size: 2.5rem;
+  margin-block-end: 0.5rem;
+  opacity: 0.6;
+}
+.empty-state h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+.empty-state p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* Footer */
+.dashboard__footer {
+  padding-block: 1rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.dashboard__footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.dashboard__footer a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   5. FALLBACKS
+   ========================================= */
+
+/* Fallback for browsers without subgrid support */
+@supports not (grid-template-rows: subgrid) {
+  .card {
+    grid-row: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card__footer {
+    margin-block-start: auto;
+  }
+}
+
+/* Motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .card,
+  .nav-link {
+    transition: none;
+    transform: none;
+  }
+  .card:hover {
+    box-shadow: none;
+    transform: none;
+  }
+}
